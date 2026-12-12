@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Run an Automated OWASP &amp; IDOR Pre-Ship Security Audit with SKILL.md | AgentForge</title>
+  <meta name="description" content="Use modular SKILL.md workflows in Claude Code, Codex, and Cursor to audit repositories for IDOR/BOLA, leaked secrets, SQLi, XSS, SSRF, and unverified webhooks before deploying." />
+  <link rel="canonical" href="https://alexcruci.github.io/agentforge/guides/claude-code-skill-md-security-audit.html" />
+  <meta property="og:title" content="How to Run an Automated OWASP &amp; IDOR Pre-Ship Security Audit with SKILL.md" />
+  <meta property="og:description" content="Use modular SKILL.md workflows in Claude Code, Codex, and Cursor to audit repositories for IDOR/BOLA, leaked secrets, SQLi, XSS, SSRF, and unverified webhooks before deploying." />
+  <meta property="og:url" content="https://alexcruci.github.io/agentforge/guides/claude-code-skill-md-security-audit.html" />
+  <meta property="og:image" content="https://alexcruci.github.io/agentforge/assets/agentforge-pro-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How to Run an Automated OWASP & IDOR Pre-Ship Security Audit with SKILL.md","description":"Use modular SKILL.md workflows in Claude Code, Codex, and Cursor to audit repositories for IDOR/BOLA, leaked secrets, SQLi, XSS, SSRF, and unverified webhooks before deploying.","url":"https://alexcruci.github.io/agentforge/guides/claude-code-skill-md-security-audit.html","author":{"@type":"Organization","name":"AgentForge"},"publisher":{"@type":"Organization","name":"AgentForge"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between CLAUDE.md and SKILL.md?","acceptedAnswer":{"@type":"Answer","text":"CLAUDE.md (and AGENTS.md) defines always-on repository conventions and build/test commands (<200 lines), whereas SKILL.md files encapsulate deep multi-step task procedures loaded on demand without bloating everyday coding context."}}]}]}</script>
+  <style>
+    :root {
+      --bg: #070b14; --surface: #0f1626; --elevated: #151f35;
+      --border: #223150; --text: #eef3fc; --muted: #97a9c7;
+      --cyan: #06b6d4; --violet: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(ellipse 65% 35% at 50% 0%, rgba(6,182,212,0.13), transparent), var(--bg);
+      color: var(--text); line-height: 1.72;
+    }
+    .container { max-width: 840px; margin: 0 auto; padding: 0 24px; }
+    nav { border-bottom: 1px solid var(--border); background: rgba(7,11,20,0.88); position: sticky; top: 0; backdrop-filter: blur(10px); }
+    .nav-inner { max-width: 840px; margin: 0 auto; padding: 0 24px; height: 62px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none; }
+    .logo-mark { width: 30px; height: 30px; border-radius: 7px; background: linear-gradient(135deg, var(--cyan), var(--violet)); display: grid; place-items: center; font-size: 12px; color: #fff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 9px; font-weight: 700; font-size: 13.5px; text-decoration: none; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan), var(--violet)); border: none; color: #fff; }
+    article { padding: 52px 0 36px; }
+    .tag { display: inline-block; padding: 4px 11px; border-radius: 99px; background: rgba(6,182,212,0.14); color: #38bdf8; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 14px; }
+    h1 { font-size: clamp(27px, 4vw, 40px); line-height: 1.18; letter-spacing: -0.025em; margin-bottom: 16px; }
+    .lead { font-size: 17.5px; color: var(--muted); margin-bottom: 34px; border-bottom: 1px solid var(--border); padding-bottom: 26px; }
+    .article-sec { margin-bottom: 32px; }
+    h2 { font-size: 21px; margin-bottom: 10px; color: #f8fafc; }
+    p { color: var(--muted); font-size: 15.5px; margin-bottom: 14px; }
+    pre { background: #0a101d; border: 1px solid var(--border); border-radius: 11px; padding: 18px 20px; overflow-x: auto; font-size: 13px; line-height: 1.6; color: #dbe7f8; margin: 14px 0 18px; }
+    .cta-box {
+      background: linear-gradient(145deg, rgba(6,182,212,0.12), rgba(139,92,246,0.12)), var(--surface);
+      border: 1px solid var(--cyan); border-radius: 16px; padding: 30px; margin: 42px 0;
+    }
+    .cta-box h3 { font-size: 22px; margin-bottom: 8px; }
+    .cta-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; align-items: center; }
+    .faq-card, .related-card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 24px; margin-bottom: 26px; }
+    .related-card ul { list-style: none; margin-top: 10px; }
+    .related-card li { padding: 7px 0; border-bottom: 1px solid rgba(34,49,80,0.45); }
+    .related-card a { color: #38bdf8; text-decoration: none; font-size: 14.5px; }
+    .related-card a:hover { text-decoration: underline; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 44px; text-align: center; color: var(--muted); font-size: 13px; }
+    footer a { color: var(--muted); margin: 0 10px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-mark">AF</span> AgentForge</a>
+      <div style="display:flex;gap:10px;">
+        <a href="../index.html" class="btn">All Blueprints</a>
+        <a href="https://buy.polar.sh/polar_cl_J9G4Y3s9zUFcWXm7F5FcOEH1kPdlmESWGLDEF3on0qf" class="btn btn-primary">Get AgentForge Pro — $29</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <article>
+      <span class="tag">SKILL.md Security Blueprint</span>
+      <h1>How to Run an Automated OWASP &amp; IDOR Pre-Ship Security Audit with SKILL.md</h1>
+      <p class="lead">Stuffing a 300-line security checklist into your global system prompt wastes tokens on every keystroke. Modular `SKILL.md` files solve this by giving Claude Code, Codex, and Antigravity an on-demand Staff Security Engineer audit playbook.</p>
+
+      
+      <section class="article-sec">
+        <h2>1. Where Modular SKILL.md Files Live</h2>
+        <p>Place each workflow inside `.claude/skills/&lt;skill-name&gt;/SKILL.md` (for Claude Code) or `.agents/skills/&lt;skill-name&gt;/SKILL.md` (for Codex, Windsurf, and Antigravity). The agent reads the lightweight YAML `description` frontmatter and loads the full audit instructions only when you ask for a security review.</p>
+        <pre><code>---
+name: pre-ship-security-audit
+description: Conducts an evidence-backed pre-deployment security audit covering IDOR/BOLA, secrets exposure, injection vectors, SSRF, and webhook signatures.
+---
+
+## Phase 1: Attack Surface Inventory
+Map all HTTP routes, GraphQL resolvers, Next.js Server Actions, webhooks, and public DB tables.
+
+## Phase 2: Broken Object-Level Authorization (IDOR) Sweep
+For every handler accepting an entity ID, verify ownership is scoped to the authenticated tenant/user in the DB query—never just checking &quot;is logged in?&quot;.</code></pre>
+      </section>
+
+      <section class="article-sec">
+        <h2>2. Try the Full Pre-Ship Security Audit Skill Free</h2>
+        <p>The complete `pre-ship-security-audit/SKILL.md` workflow is included free in our open-core repository (`npx github:Alexcruci/agentforge .`), while AgentForge Pro adds 7 more modular skills (Scientific Bug Root-Cause, Zero-Downtime Refactor, Staff PR Review, Bottleneck Hunt, MVP Planner, OpenAPI 3.1, and Landing Page Copy).</p>
+        
+      </section>
+
+      <div class="cta-box">
+        <h3>Get All 6 Stack Blueprints + 8 Agent Skills + Offline App</h3>
+        <p style="margin-bottom:0;"><strong>AgentForge Pro ($29 one-time)</strong> packages the complete Next.js, FastAPI, Postgres/Supabase RLS, Stripe Webhooks, Tailwind WCAG, and LLM/RAG rulebooks, 8 modular <code>SKILL.md</code> workflows, 30 mega-prompts, the offline browser Explorer app, and 1-command Node/Python installers.</p>
+        <div class="cta-btns">
+          <a href="https://buy.polar.sh/polar_cl_J9G4Y3s9zUFcWXm7F5FcOEH1kPdlmESWGLDEF3on0qf" class="btn btn-primary">Get AgentForge Pro — $29</a>
+          <a href="https://7423742889303.gumroad.com/l/agentforge-pro" class="btn">Buy via Gumroad / PayPal</a>
+          <a href="https://buy.polar.sh/polar_cl_6lLOHLqzpz4toh17PuBghnZatuGAOjHUSzqhB0jWcoD" class="btn">Free Starter Sample ($0)</a>
+        </div>
+      </div>
+
+      <section class="faq-card">
+        <h2 style="font-size:18px;">FAQ: What is the difference between CLAUDE.md and SKILL.md?</h2>
+        <p style="margin-bottom:0;">CLAUDE.md (and AGENTS.md) defines always-on repository conventions and build/test commands (&lt;200 lines), whereas SKILL.md files encapsulate deep multi-step task procedures loaded on demand without bloating everyday coding context.</p>
+      </section>
+
+      <section class="related-card">
+        <h2 style="font-size:18px;">More Production AI Coding Agent Guides</h2>
+        <ul>
+          <li><a href="./nextjs-app-router-cursor-rules.html"><strong>Next.js &amp; TypeScript:</strong> Next.js App Router Cursor Rules (.mdc) &amp; CLAUDE.md Production Guide</a></li>
+<li><a href="./supabase-postgres-rls-ai-coding-rules.html"><strong>PostgreSQL &amp; Supabase:</strong> Supabase &amp; PostgreSQL RLS Rules for Cursor and Claude Code (100x Faster auth.uid())</a></li>
+<li><a href="./python-fastapi-async-claude-md.html"><strong>Python &amp; FastAPI:</strong> Python FastAPI &amp; Async SQLAlchemy 2.0 CLAUDE.md &amp; AGENTS.md Blueprint</a></li>
+<li><a href="./stripe-webhook-idempotency-agent-rules.html"><strong>Payments &amp; Webhooks:</strong> Stripe Billing &amp; Idempotent Webhook Guardrails for AI Coding Agents</a></li>
+<li><a href="./agents-md-vs-claude-md-vs-cursor-rules.html"><strong>Multi-Agent Setup:</strong> AGENTS.md vs CLAUDE.md vs .cursor/rules (.mdc): Complete Production Setup Guide</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="../index.html">Home</a>
+      <a href="../legal.html#terms">Terms</a>
+      <a href="../legal.html#privacy">Privacy</a>
+      <a href="../legal.html#refunds">Refunds</a>
+      <div style="margin-top:10px;">AgentForge Pro • Production Systems for AI Coding Agents</div>
+    </div>
+  </footer>
+</body>
+</html>

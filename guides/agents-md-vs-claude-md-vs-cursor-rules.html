@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGENTS.md vs CLAUDE.md vs .cursor/rules (.mdc): Complete Production Setup Guide | AgentForge</title>
+  <meta name="description" content="Learn how AGENTS.md, CLAUDE.md, .cursor/rules/*.mdc, and .github/copilot-instructions.md work together across mixed engineering teams without duplicating rules." />
+  <link rel="canonical" href="https://alexcruci.github.io/agentforge/guides/agents-md-vs-claude-md-vs-cursor-rules.html" />
+  <meta property="og:title" content="AGENTS.md vs CLAUDE.md vs .cursor/rules (.mdc): Complete Production Setup Guide" />
+  <meta property="og:description" content="Learn how AGENTS.md, CLAUDE.md, .cursor/rules/*.mdc, and .github/copilot-instructions.md work together across mixed engineering teams without duplicating rules." />
+  <meta property="og:url" content="https://alexcruci.github.io/agentforge/guides/agents-md-vs-claude-md-vs-cursor-rules.html" />
+  <meta property="og:image" content="https://alexcruci.github.io/agentforge/assets/agentforge-pro-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AGENTS.md vs CLAUDE.md vs .cursor/rules (.mdc): Complete Production Setup Guide","description":"Learn how AGENTS.md, CLAUDE.md, .cursor/rules/*.mdc, and .github/copilot-instructions.md work together across mixed engineering teams without duplicating rules.","url":"https://alexcruci.github.io/agentforge/guides/agents-md-vs-claude-md-vs-cursor-rules.html","author":{"@type":"Organization","name":"AgentForge"},"publisher":{"@type":"Organization","name":"AgentForge"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I generate all four config formats for my repo in one command?","acceptedAnswer":{"@type":"Answer","text":"AgentForge Pro includes zero-dependency install.mjs and install.py CLI installers that compose your exact tech stacks (Next.js, FastAPI, Postgres, Stripe, Tailwind, LLM/RAG) into AGENTS.md, CLAUDE.md, .cursor/rules/*.mdc, and copilot-instructions.md simultaneously."}}]}]}</script>
+  <style>
+    :root {
+      --bg: #070b14; --surface: #0f1626; --elevated: #151f35;
+      --border: #223150; --text: #eef3fc; --muted: #97a9c7;
+      --cyan: #06b6d4; --violet: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(ellipse 65% 35% at 50% 0%, rgba(6,182,212,0.13), transparent), var(--bg);
+      color: var(--text); line-height: 1.72;
+    }
+    .container { max-width: 840px; margin: 0 auto; padding: 0 24px; }
+    nav { border-bottom: 1px solid var(--border); background: rgba(7,11,20,0.88); position: sticky; top: 0; backdrop-filter: blur(10px); }
+    .nav-inner { max-width: 840px; margin: 0 auto; padding: 0 24px; height: 62px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none; }
+    .logo-mark { width: 30px; height: 30px; border-radius: 7px; background: linear-gradient(135deg, var(--cyan), var(--violet)); display: grid; place-items: center; font-size: 12px; color: #fff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 9px; font-weight: 700; font-size: 13.5px; text-decoration: none; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan), var(--violet)); border: none; color: #fff; }
+    article { padding: 52px 0 36px; }
+    .tag { display: inline-block; padding: 4px 11px; border-radius: 99px; background: rgba(6,182,212,0.14); color: #38bdf8; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 14px; }
+    h1 { font-size: clamp(27px, 4vw, 40px); line-height: 1.18; letter-spacing: -0.025em; margin-bottom: 16px; }
+    .lead { font-size: 17.5px; color: var(--muted); margin-bottom: 34px; border-bottom: 1px solid var(--border); padding-bottom: 26px; }
+    .article-sec { margin-bottom: 32px; }
+    h2 { font-size: 21px; margin-bottom: 10px; color: #f8fafc; }
+    p { color: var(--muted); font-size: 15.5px; margin-bottom: 14px; }
+    pre { background: #0a101d; border: 1px solid var(--border); border-radius: 11px; padding: 18px 20px; overflow-x: auto; font-size: 13px; line-height: 1.6; color: #dbe7f8; margin: 14px 0 18px; }
+    .cta-box {
+      background: linear-gradient(145deg, rgba(6,182,212,0.12), rgba(139,92,246,0.12)), var(--surface);
+      border: 1px solid var(--cyan); border-radius: 16px; padding: 30px; margin: 42px 0;
+    }
+    .cta-box h3 { font-size: 22px; margin-bottom: 8px; }
+    .cta-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; align-items: center; }
+    .faq-card, .related-card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 24px; margin-bottom: 26px; }
+    .related-card ul { list-style: none; margin-top: 10px; }
+    .related-card li { padding: 7px 0; border-bottom: 1px solid rgba(34,49,80,0.45); }
+    .related-card a { color: #38bdf8; text-decoration: none; font-size: 14.5px; }
+    .related-card a:hover { text-decoration: underline; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 44px; text-align: center; color: var(--muted); font-size: 13px; }
+    footer a { color: var(--muted); margin: 0 10px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-mark">AF</span> AgentForge</a>
+      <div style="display:flex;gap:10px;">
+        <a href="../index.html" class="btn">All Blueprints</a>
+        <a href="https://buy.polar.sh/polar_cl_J9G4Y3s9zUFcWXm7F5FcOEH1kPdlmESWGLDEF3on0qf" class="btn btn-primary">Get AgentForge Pro — $29</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <article>
+      <span class="tag">Multi-Agent Setup Blueprint</span>
+      <h1>AGENTS.md vs CLAUDE.md vs .cursor/rules (.mdc): Complete Production Setup Guide</h1>
+      <p class="lead">Modern engineering teams rarely use just one AI coding tool—one developer uses Claude Code in the terminal, another uses Cursor IDE, and GitHub Copilot runs on pull requests. Here is how to structure one clean rule architecture across all of them.</p>
+
+      
+      <section class="article-sec">
+        <h2>1. Quick File Mapping Matrix Across AI Coding Tools</h2>
+        <p>Use this mapping to keep every coding agent aligned on build commands, architecture invariants, and security rules:</p>
+        <pre><code>AGENTS.md                        -&gt; Universal root contract (OpenAI Codex, Cursor, Windsurf, Antigravity)
+CLAUDE.md                        -&gt; Claude Code root workflow + @.claude/blueprints/* imports
+.claude/skills/*/SKILL.md        -&gt; On-demand Claude Code workflow skills
+.cursor/rules/*.mdc              -&gt; Glob-scoped Cursor rules (e.g. **/*.tsx, **/*.sql)
+.github/copilot-instructions.md  -&gt; GitHub Copilot IDE + PR Review instructions</code></pre>
+      </section>
+
+      <section class="article-sec">
+        <h2>2. Keep Root Files Under 200 Lines</h2>
+        <p>The #1 mistake teams make is dumping 2,000 lines of mixed frontend, backend, and SQL advice into one giant root prompt. Keep root contracts crisp (Plan -&gt; Test -&gt; Verify gates, project commands, security non-negotiables) and compose only the specific stack blueprints your repository actually uses.</p>
+        
+      </section>
+
+      <div class="cta-box">
+        <h3>Get All 6 Stack Blueprints + 8 Agent Skills + Offline App</h3>
+        <p style="margin-bottom:0;"><strong>AgentForge Pro ($29 one-time)</strong> packages the complete Next.js, FastAPI, Postgres/Supabase RLS, Stripe Webhooks, Tailwind WCAG, and LLM/RAG rulebooks, 8 modular <code>SKILL.md</code> workflows, 30 mega-prompts, the offline browser Explorer app, and 1-command Node/Python installers.</p>
+        <div class="cta-btns">
+          <a href="https://buy.polar.sh/polar_cl_J9G4Y3s9zUFcWXm7F5FcOEH1kPdlmESWGLDEF3on0qf" class="btn btn-primary">Get AgentForge Pro — $29</a>
+          <a href="https://7423742889303.gumroad.com/l/agentforge-pro" class="btn">Buy via Gumroad / PayPal</a>
+          <a href="https://buy.polar.sh/polar_cl_6lLOHLqzpz4toh17PuBghnZatuGAOjHUSzqhB0jWcoD" class="btn">Free Starter Sample ($0)</a>
+        </div>
+      </div>
+
+      <section class="faq-card">
+        <h2 style="font-size:18px;">FAQ: How can I generate all four config formats for my repo in one command?</h2>
+        <p style="margin-bottom:0;">AgentForge Pro includes zero-dependency install.mjs and install.py CLI installers that compose your exact tech stacks (Next.js, FastAPI, Postgres, Stripe, Tailwind, LLM/RAG) into AGENTS.md, CLAUDE.md, .cursor/rules/*.mdc, and copilot-instructions.md simultaneously.</p>
+      </section>
+
+      <section class="related-card">
+        <h2 style="font-size:18px;">More Production AI Coding Agent Guides</h2>
+        <ul>
+          <li><a href="./nextjs-app-router-cursor-rules.html"><strong>Next.js &amp; TypeScript:</strong> Next.js App Router Cursor Rules (.mdc) &amp; CLAUDE.md Production Guide</a></li>
+<li><a href="./supabase-postgres-rls-ai-coding-rules.html"><strong>PostgreSQL &amp; Supabase:</strong> Supabase &amp; PostgreSQL RLS Rules for Cursor and Claude Code (100x Faster auth.uid())</a></li>
+<li><a href="./python-fastapi-async-claude-md.html"><strong>Python &amp; FastAPI:</strong> Python FastAPI &amp; Async SQLAlchemy 2.0 CLAUDE.md &amp; AGENTS.md Blueprint</a></li>
+<li><a href="./stripe-webhook-idempotency-agent-rules.html"><strong>Payments &amp; Webhooks:</strong> Stripe Billing &amp; Idempotent Webhook Guardrails for AI Coding Agents</a></li>
+<li><a href="./claude-code-skill-md-security-audit.html"><strong>SKILL.md Security:</strong> How to Run an Automated OWASP &amp; IDOR Pre-Ship Security Audit with SKILL.md</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="../index.html">Home</a>
+      <a href="../legal.html#terms">Terms</a>
+      <a href="../legal.html#privacy">Privacy</a>
+      <a href="../legal.html#refunds">Refunds</a>
+      <div style="margin-top:10px;">AgentForge Pro • Production Systems for AI Coding Agents</div>
+    </div>
+  </footer>
+</body>
+</html>

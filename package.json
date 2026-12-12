@@ -1,0 +1,24 @@
+{
+  "name": "agentforge-starter",
+  "version": "1.0.0",
+  "description": "Open-core production rules,AGENTS.md contract, and Pre-Ship Security Audit SKILL.md for Claude Code, Cursor, Copilot, Windsurf & Codex.",
+  "type": "module",
+  "bin": {
+    "agentforge-starter": "./starter/install-starter.mjs"
+  },
+  "keywords": [
+    "cursor-rules",
+    "claude-code",
+    "agents-md",
+    "claude-md",
+    "copilot-instructions",
+    "ai-coding",
+    "skill-md"
+  ],
+  "homepage": "https://alexcruci.github.io/agentforge/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Alexcruci/agentforge.git"
+  },
+  "license": "MIT"
+}

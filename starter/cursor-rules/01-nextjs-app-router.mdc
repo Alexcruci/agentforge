@@ -1,0 +1,62 @@
+---
+description: Next.js App Router, React & TypeScript Guardrails
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Next.js (App Router), React & Strict TypeScript Blueprint
+
+## 1. Server vs. Client Component Boundaries
+- **Server by Default:** Keep pages, layouts, and data-fetching components as React Server Components (RSC). Add `'use client'` ONLY at the lowest interactive leaf node requiring hooks (`useState`, `useEffect`), browser APIs, or event listeners.
+- **Never Leak Server Secrets:** Isolate DB clients, signing keys, and admin SDKs inside modules marked with `import 'server-only'`. Only expose public env variables via `NEXT_PUBLIC_*` and validate both server and public env vars at startup with Zod.
+- **Serialization Boundary:** Only pass serializable props (plain objects, strings, numbers, dates/ISOs) from Server Components to Client Components—never class instances, DB connections, or raw functions (other than `'use server'` actions).
+
+## 2. Data Fetching & Rendering Performance
+- **Eliminate Request Waterfalls:** When a Server Component needs two independent queries, start them concurrently with `Promise.all([getUser(), getProjects()])` or stream slower subsections behind `<Suspense fallback={...}>`.
+- **Intentional Caching & Revalidation:** Explicitly declare caching behavior (`revalidatePath`, `revalidateTag`, or `cache: 'no-store'`) rather than relying on implicit framework defaults across Next.js versions.
+- **Avoid `useEffect` for Server Data:** Fetch initial view data in Server Components or use dedicated client cache libraries (TanStack Query / SWR) for live polling and mutations—never raw `useEffect(() => { fetch(...) }, [])` without abort controllers and race handling.
+
+## 3. Server Actions & Route Handlers (`app/api/**`)
+- **Treat Server Actions as Public HTTP Endpoints:** Any `'use server'` exported function can be invoked directly by an attacker with arbitrary JSON payloads!
+  1. Authenticate the session inside *every* Server Action (`const user = await requireUser()`).
+  2. Parse arguments with a strict Zod schema before touching the database.
+  3. Authorize ownership (`project.ownerId === user.id`) before mutating or returning data.
+- **Return Typed Action Envelopes:** Return `{ ok: true, data }` or `{ ok: false, error, fieldErrors }` for expected validation/domain errors instead of throwing uncaught exceptions that trigger generic 500 error boundaries.
+
+```tsx
+// GOOD: Hardened Server Action Pattern
+'use server';
+import { z } from 'zod';
+import { revalidatePath } from 'next/cache';
+import { requireSession } from '@/lib/auth';
+import { db } from '@/lib/db';
+
+const RenameSchema = z.object({
+  projectId: z.string().uuid(),
+  name: z.string().trim().min(2).max(80),
+});
+
+export async function renameProjectAction(rawInput: unknown) {
+  const session = await requireSession();
+  const parsed = RenameSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return { ok: false as const, error: 'Invalid input', issues: parsed.error.flatten().fieldErrors };
+  }
+
+  const updated = await db.project.updateMany({
+    where: { id: parsed.data.projectId, orgId: session.orgId },
+    data: { name: parsed.data.name },
+  });
+
+  if (updated.count === 0) {
+    return { ok: false as const, error: 'Project not found or access denied' };
+  }
+
+  revalidatePath(`/projects/${parsed.data.projectId}`);
+  return { ok: true as const };
+}
+```
+
+## 4. Hydration & TypeScript Discipline
+- **Hydration Safety:** Never branch initial render markup on `window`, `localStorage`, `Math.random()`, or locale-dependent `new Date().toLocaleString()` without deferring until mount or passing server-computed snapshots.
+- **Strict TypeScript:** Enable `"strict": true` and `"noUncheckedIndexedAccess": true`. Prefer discriminated unions (`type State = { status: 'idle' } | { status: 'ready'; data: Item[] }`) over optional boolean soup (`isLoading`, `isError`, `data?`).
