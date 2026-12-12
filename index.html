@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentForge Pro — Production Rules, Skills & Prompts for AI Coding Agents</title>
+  <meta name="description" content="Stop AI coding agents from breaking production. Drop-in rules, 6 stack blueprints, 8 modular SKILL.md workflows, 30 mega-prompts, and a 1-command CLI installer for Claude Code, Cursor, Copilot, Windsurf & Codex." />
+  <meta property="og:title" content="AgentForge Pro — Production System for AI Coding Agents" />
+  <meta property="og:description" content="6 Stack Blueprints, 8 Modular Agent Skills, 30 Mega-Prompts, Offline Explorer App & CLI Installer." />
+  <meta property="og:image" content="./assets/agentforge-pro-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f1626;
+      --elevated: #151f35;
+      --border: #223150;
+      --text: #eef3fc;
+      --muted: #93a5c4;
+      --cyan: #06b6d4;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(6,182,212,0.18), transparent),
+        radial-gradient(ellipse 50% 35% at 85% 15%, rgba(139,92,246,0.15), transparent),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid rgba(34, 49, 80, 0.7);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; text-decoration: none; color: var(--text); }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      display: grid; place-items: center; font-size: 13px; color: #fff;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 14.5px;
+      text-decoration: none; cursor: pointer; transition: 0.16s ease;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    }
+    .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      border: none; color: #fff;
+      box-shadow: 0 8px 28px rgba(6, 182, 212, 0.28);
+    }
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-sm { padding: 8px 16px; font-size: 13.5px; }
+
+    /* Hero */
+    .hero { padding: 84px 0 64px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 99px;
+      background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(6, 182, 212, 0.35);
+      color: #38bdf8; font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5.4vw, 60px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 880px;
+      margin: 0 auto 20px;
+    }
+    .grad {
+      background: linear-gradient(135deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: clamp(16px, 2vw, 19.5px);
+      color: var(--muted);
+      max-width: 690px;
+      margin: 0 auto 32px;
+    }
+    .hero-ctas { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+    .microcopy { font-size: 12.5px; color: var(--muted); }
+    .compat-strip {
+      margin-top: 44px; padding-top: 26px; border-top: 1px solid rgba(34, 49, 80, 0.55);
+      display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+      color: var(--muted); font-size: 13.5px; font-weight: 600;
+    }
+
+    /* Interactive Preview */
+    section { padding: 68px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+    .sec-head h2 { font-size: clamp(26px, 3.5vw, 38px); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 16px; }
+
+    .preview-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .preview-tabs {
+      display: flex; gap: 6px; padding: 12px 16px;
+      background: #0a101d; border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .ptab {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .ptab:hover { color: var(--text); }
+    .ptab.active { background: var(--elevated); border-color: var(--cyan); color: #fff; }
+    .preview-code {
+      padding: 22px 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #dbe7f8;
+      white-space: pre-wrap;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    /* Bento Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .card-tag {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 99px; margin-bottom: 12px;
+      background: rgba(139, 92, 246, 0.16); color: #c4b5fd;
+    }
+    .card h3 { font-size: 18.5px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14.5px; }
+
+    /* Before vs After */
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+    .compare-bad { border-color: rgba(239, 68, 68, 0.38); }
+    .compare-good { border-color: rgba(16, 185, 129, 0.45); }
+    .list { list-style: none; margin-top: 14px; }
+    .list li { padding: 7px 0; font-size: 14.5px; color: var(--muted); display: flex; gap: 10px; }
+    .list li strong { color: var(--text); }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px; max-width: 820px; margin: 0 auto;
+    }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px; display: flex; flex-direction: column;
+    }
+    .price-card.featured {
+      border-color: var(--cyan);
+      background: linear-gradient(180deg, rgba(6,182,212,0.09), var(--surface) 38%);
+      box-shadow: 0 16px 48px rgba(6,182,212,0.16);
+    }
+    .price-amt { font-size: 44px; font-weight: 800; margin: 12px 0 4px; letter-spacing: -0.03em; }
+    .price-amt span { font-size: 15px; font-weight: 500; color: var(--muted); }
+    .price-features { list-style: none; margin: 20px 0 28px; flex: 1; }
+    .price-features li { padding: 7px 0; font-size: 14.5px; border-bottom: 1px solid rgba(34, 49, 80, 0.45); }
+
+    /* FAQ */
+    .faq-wrap { max-width: 760px; margin: 0 auto; }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 11px; padding: 16px 20px; margin-bottom: 12px;
+    }
+    summary { font-weight: 700; cursor: pointer; font-size: 15.5px; }
+    details p { color: var(--muted); font-size: 14.5px; margin-top: 10px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0; text-align: center;
+      color: var(--muted); font-size: 13.5px; margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       SELLER CONFIGURATION: Paste your Gumroad or Lemon Squeezy URLs below!
+       ===================================================================== -->
+  <script>
+    const STORE_CONFIG = {
+      proCheckoutUrl: "https://gumroad.com/l/REPLACE_WITH_YOUR_PRO_SLUG",
+      freeStarterUrl: "https://gumroad.com/l/REPLACE_WITH_YOUR_FREE_STARTER_SLUG"
+    };
+  </script>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo"><span class="logo-mark">AF</span> AgentForge</a>
+      <div class="nav-links">
+        <a href="#preview">Look Inside</a>
+        <a href="#whats-included">What's Included</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#pricing" class="btn btn-primary btn-sm js-pro-link">Get AgentForge Pro — $29</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="badge">v1.0 • Built for Production Engineering Teams & Solo Builders</span>
+      <h1>Stop AI Coding Agents From <span class="grad">Breaking Production</span></h1>
+      <p>Drop-in engineering contracts, 6 stack blueprints, 8 modular <code>SKILL.md</code> workflows, 30 mega-prompts, and a 1-command CLI installer for Claude Code, Cursor, Copilot, Windsurf & Codex.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-primary js-pro-link">Get AgentForge Pro — $29</a>
+        <a href="#pricing" class="btn js-free-link">Download Free Starter Sample ($0)</a>
+      </div>
+      <div class="microcopy">One-time purchase • Commercial & Team License • Instant ZIP + Offline Browser App</div>
+
+      <div class="compat-strip">
+        <span>Works natively with:</span>
+        <span>Claude Code (CLAUDE.md)</span>
+        <span>Cursor (.cursor/rules/*.mdc)</span>
+        <span>GitHub Copilot</span>
+        <span>OpenAI Codex & Windsurf (AGENTS.md)</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="preview">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Inspect Real Artifacts Inside the Kit</h2>
+        <p>Zero fluff or generic "act as a coder" prompts. Every rule encodes specific architectural invariants that catch bugs before code compiles.</p>
+      </div>
+
+      <div class="preview-shell">
+        <div class="preview-tabs" id="previewTabs">
+          <button class="ptab active" data-tab="cli">1-Command CLI Installer</button>
+          <button class="ptab" data-tab="rls">Postgres & Supabase RLS</button>
+          <button class="ptab" data-tab="stripe">Stripe Webhook Safety</button>
+          <button class="ptab" data-tab="skill">Security Audit SKILL.md</button>
+        </div>
+        <pre class="preview-code" id="previewCode"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="compare-grid">
+        <div class="card compare-bad">
+          <span class="card-tag" style="background:rgba(239,68,68,0.16);color:#fca5a5;">Without Guardrails</span>
+          <h3>Default "Vibe-Coded" Chaos</h3>
+          <ul class="list">
+            <li><span>✕</span> <div><strong>IDOR & Auth Leaks:</strong> Server Actions check login status but forget tenant ownership filters.</div></li>
+            <li><span>✕</span> <div><strong>Slow RLS Policies:</strong> Bare <code>auth.uid()</code> calls re-evaluate on every row scan instead of caching.</div></li>
+            <li><span>✕</span> <div><strong>Race-Prone Webhooks:</strong> Out-of-order Stripe events corrupt subscription entitlements.</div></li>
+            <li><span>✕</span> <div><strong>Shotgun Debugging:</strong> Agents slap <code>@ts-ignore</code> and defensive <code>if (!x) return</code> patches over root causes.</div></li>
+          </ul>
+        </div>
+        <div class="card compare-good">
+          <span class="card-tag" style="background:rgba(16,185,129,0.16);color:#6ee7b7;">With AgentForge Pro</span>
+          <h3>Staff-Level Agent Discipline</h3>
+          <ul class="list">
+            <li><span>✓</span> <div><strong>Plan -> Test -> Code Gates:</strong> Agents reproduce bugs with a minimal failing test before editing logic.</div></li>
+            <li><span>✓</span> <div><strong>Hardened Stack Blueprints:</strong> Enforces Zod/Pydantic boundary parsing, <code>(select auth.uid())</code> RLS, and atomic locks.</div></li>
+            <li><span>✓</span> <div><strong>On-Demand SKILL.md Playbooks:</strong> Trigger full OWASP audits, zero-downtime refactors, or Staff PR reviews cleanly.</div></li>
+            <li><span>✓</span> <div><strong>Zero Context Bloat:</strong> CLI installs only the stacks your repository actually uses.</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="whats-included">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Everything Inside AgentForge Pro</h2>
+        <p>48 production-tested engineering assets packaged with an offline browser explorer and zero-dependency installers.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-tag">4 Core Configs</span>
+          <h3>Universal Root Contracts</h3>
+          <p>Ready-to-commit <code>AGENTS.md</code>, <code>CLAUDE.md</code>, Cursor <code>.mdc</code> frontmatter rules, and <code>.github/copilot-instructions.md</code>.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">6 Stack Blueprints</span>
+          <h3>Full-Stack Guardrails</h3>
+          <p>Next.js App Router & RSC, Python FastAPI Async, Postgres/Supabase RLS, Stripe/Lemon Squeezy Webhooks, Tailwind WCAG AA, and LLM/RAG Security.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">8 Agent Skills</span>
+          <h3>Modular SKILL.md Workflows</h3>
+          <p>Pre-Ship Security Audit, Scientific Bug Root-Cause, Zero-Downtime Refactor, Staff PR Review, Bottleneck Hunt, MVP Planner, OpenAPI 3.1, and Conversion Copy.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">30 Mega-Prompts</span>
+          <h3>Markdown + JSON Vault</h3>
+          <p>30 structured engineering prompts across Architecture, Concurrency Debugging, OWASP Audits, DB Migrations, Behavioral Testing, and Launch.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Offline HTML App</span>
+          <h3>Interactive Explorer UI</h3>
+          <p>Open <code>AgentForge-Explorer.html</code> locally in any browser—search all 48 assets, fill in <code>{{VARIABLES}}</code> live, and copy in one click.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Node & Python CLI</span>
+          <h3>1-Command Repo Setup</h3>
+          <p>Run <code>node install.mjs</code> or <code>python install.py</code> to compose your chosen stack blueprints and skills into any new or existing repo in 3 seconds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Save 20+ Hours of Prompt & Rule Trial-and-Error</h2>
+        <p>Pay once, commit across unlimited personal, client, and commercial repositories forever.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Starter Sample</h3>
+          <div class="price-amt">$0 <span>/ free download</span></div>
+          <p style="color:var(--muted);font-size:14px;">Test the core workflow on a real repo in 60 seconds.</p>
+          <ul class="price-features">
+            <li>✓ Core <code>AGENTS.md</code> Engineering Contract</li>
+            <li>✓ 1 Stack Blueprint (Next.js App Router)</li>
+            <li>✓ 1 Modular Skill (Pre-Ship Security Audit)</li>
+            <li>✓ 5 Essential Engineering Prompts</li>
+          </ul>
+          <a href="#" class="btn js-free-link">Download Free Starter</a>
+        </div>
+
+        <div class="price-card featured">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>AgentForge Pro</h3>
+            <span class="badge" style="margin:0;">Complete Kit</span>
+          </div>
+          <div class="price-amt">$29 <span>/ one-time</span></div>
+          <p style="color:var(--muted);font-size:14px;">Full multi-stack rule system, offline app & CLI installers.</p>
+          <ul class="price-features">
+            <li>✓ <strong>All 4 Core Configs</strong> (Claude, Cursor, Copilot, AGENTS.md)</li>
+            <li>✓ <strong>All 6 Production Stack Blueprints</strong></li>
+            <li>✓ <strong>All 8 Modular SKILL.md Workflows</strong></li>
+            <li>✓ <strong>All 30 Mega-Prompts</strong> (Markdown + <code>prompts.json</code>)</li>
+            <li>✓ <strong>Offline Interactive Explorer App</strong> (<code>.html</code>)</li>
+            <li>✓ <strong>Node.js & Python CLI Installers</strong></li>
+            <li>✓ <strong>Commercial & Team Repo License</strong></li>
+          </ul>
+          <a href="#" class="btn btn-primary js-pro-link">Get Instant Access — $29</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-wrap">
+        <details open>
+          <summary>Which AI coding tools does AgentForge Pro support?</summary>
+          <p>Out of the box, AgentForge Pro generates native configurations and modular skills for Claude Code (<code>CLAUDE.md</code> + <code>.claude/skills/</code>), Cursor (<code>.cursor/rules/*.mdc</code> with glob scoping), GitHub Copilot (<code>.github/copilot-instructions.md</code>), OpenAI Codex, Windsurf, and Antigravity (<code>AGENTS.md</code> + <code>.agents/skills/</code>).</p>
+        </details>
+        <details>
+          <summary>Do I need any API keys, paid dependencies, or cloud accounts?</summary>
+          <p>Zero. Everything is pure Markdown, JSON, standalone offline HTML, and zero-dependency standard-library Node.js / Python scripts. Nothing rots when npm frameworks update.</p>
+        </details>
+        <details>
+          <summary>Can I commit these rules into client or commercial team repositories?</summary>
+          <p>Yes! Your purchase includes a Commercial Individual & Team License allowing you to commit and customize the configs inside unlimited personal, client, and company software repositories (you just cannot resell the kit itself as a competing template pack).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:12px; display:flex; justify-content:center; gap:22px; flex-wrap:wrap;">
+        <a href="./legal.html#terms" style="color:var(--muted); text-decoration:none;">Terms of Service</a>
+        <a href="./legal.html#privacy" style="color:var(--muted); text-decoration:none;">Privacy Policy</a>
+        <a href="./legal.html#refunds" style="color:var(--muted); text-decoration:none;">Refund Policy</a>
+      </div>
+      <div>AgentForge Pro • Production Engineering Systems for AI Coding Agents</div>
+    </div>
+  </footer>
+
+  <script>
+    const SAMPLES = {
+      cli: `$ node install.mjs --target cursor,claude --stacks nextjs,postgres,stripe --skills all ./my-saas
+
+Installing AgentForge Pro into: /Users/dev/my-saas
+  [OK] Wrote CLAUDE.md
+  [OK] Wrote .claude/blueprints/01-nextjs-react-typescript.md
+  [OK] Wrote .claude/blueprints/03-postgres-supabase-security.md
+  [OK] Wrote .claude/blueprints/04-stripe-billing-webhooks.md
+  [OK] Wrote .claude/skills/pre-ship-security-audit/SKILL.md (+7 more skills)
+  [OK] Wrote .cursor/rules/00-core-production.mdc
+  [OK] Wrote .cursor/rules/01-nextjs-react-typescript.mdc
+  [OK] Wrote .cursor/rules/03-postgres-supabase-security.mdc
+  [OK] Wrote .cursor/rules/04-stripe-billing-webhooks.mdc`,
+      rls: `-- From stack-blueprints/03-postgres-supabase-security.md
+-- Wrap auth.uid() in (select ...) so Postgres caches via initPlan (10x-100x faster!)
+alter table public.projects enable row level security;
+create index if not exists idx_projects_org_id on public.projects (org_id);
+
+create policy "org_members_can_view_projects"
+on public.projects for select to authenticated
+using (
+  org_id in (
+    select m.org_id from public.organization_members m
+    where m.user_id = (select auth.uid())
+  )
+);`,
+      stripe: `// From stack-blueprints/04-stripe-billing-webhooks.md
+// 1. Verify HMAC signature against RAW unparsed bytes
+// 2. Claim event.id atomically in processed_webhook_events for idempotency
+// 3. Defeat out-of-order webhooks by syncing canonical customer snapshot!
+const claimed = await claimWebhookEvent(event.id, event.type);
+if (!claimed) return Response.json({ received: true, duplicate: true });
+
+const customerId = extractCustomerId(event.data.object);
+if (customerId) await syncCanonicalCustomerEntitlements(customerId);`,
+      skill: `---
+name: pre-ship-security-audit
+description: Evidence-backed pre-deployment security audit covering IDOR/BOLA, secrets, injection, SSRF & webhook signatures.
+---
+## Phase 2: Broken Object Level Authorization (IDOR / BOLA)
+- For EVERY route or server action accepting an entity ID (projectId, orgId, invoiceId):
+  1. Verify query scopes ownership to authenticated session (WHERE id = $1 AND org_id = $2).
+  2. Check for mass-assignment where request JSON spreads into ORM updates (role, plan, credits).`
+    };
+
+    const codeEl = document.getElementById('previewCode');
+    codeEl.textContent = SAMPLES.cli;
+
+    document.querySelectorAll('.ptab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ptab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        codeEl.textContent = SAMPLES[btn.dataset.tab];
+      });
+    });
+
+    function bindStoreLinks(selector, url) {
+      const isPlaceholder = !url || url.includes('REPLACE_WITH_');
+      document.querySelectorAll(selector).forEach((el) => {
+        if (isPlaceholder) {
+          el.href = '#pricing';
+          el.addEventListener('click', (e) => {
+            if (el.closest('#pricing')) {
+              e.preventDefault();
+              el.textContent = 'Checkout Link Activating Soon';
+            }
+          });
+        } else {
+          el.href = url;
+        }
+      });
+    }
+    bindStoreLinks('.js-pro-link', STORE_CONFIG.proCheckoutUrl);
+    bindStoreLinks('.js-free-link', STORE_CONFIG.freeStarterUrl);
+  </script>
+</body>
+</html>
