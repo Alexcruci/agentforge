@@ -5,7 +5,7 @@
 > **Stop AI coding agents from breaking production, leaking tenant data, or slapping `@ts-ignore` over root causes.**
 > Drop-in `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/*.mdc`, `.github/copilot-instructions.md`, and modular `SKILL.md` playbooks for **Claude Code, Cursor, GitHub Copilot, Windsurf, OpenAI Codex, and Antigravity**.
 
-[**Live Interactive Demo & Docs**](https://alexcruci.github.io/agentforge/) • [**Get AgentForge Pro ($29)**](https://buy.polar.sh/polar_cl_J9G4Y3s9zUFcWXm7F5FcOEH1kPdlmESWGLDEF3on0qf) • [**Gumroad / PayPal Mirror**](https://7423742889303.gumroad.com/l/agentforge-pro)
+[**Live Interactive Demo & Docs**](https://alexcruci.github.io/agentforge/) • [**Get AgentForge Pro ($29)**](https://buy.polar.sh/polar_cl_J9G4Y3s9zUFcWXm7F5FcOEH1kPdlmESWGLDEF3on0qf) • [**Individual MCP Skills on Agensi**](https://www.agensi.io/r/AGENTFORGE?to=/creators/agentforge&utm_source=github) • [**Gumroad / PayPal**](https://7423742889303.gumroad.com/l/agentforge-pro)
 
 ---
 
@@ -38,6 +38,7 @@ What gets installed:
 | License | MIT (Starter files) | **Commercial Individual & Team Repository License** |
 
 - **Primary Checkout (Card / Apple Pay / Google Pay):** [**Get AgentForge Pro — $29 on Polar**](https://buy.polar.sh/polar_cl_J9G4Y3s9zUFcWXm7F5FcOEH1kPdlmESWGLDEF3on0qf)
+- **Individual Modular Skills (MCP / Claude Code / Cursor):** [**Browse Individual AgentForge Skills on Agensi.io**](https://www.agensi.io/r/AGENTFORGE?to=/creators/agentforge&utm_source=github)
 - **Alternative Checkout (PayPal / Gumroad):** [**Buy AgentForge Pro on Gumroad**](https://7423742889303.gumroad.com/l/agentforge-pro)
 
 ---
