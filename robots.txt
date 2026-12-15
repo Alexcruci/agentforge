@@ -1,3 +1,13 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Allow: /
+
 Sitemap: https://alexcruci.github.io/agentforge/sitemap.xml

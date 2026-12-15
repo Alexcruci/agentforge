@@ -2,42 +2,62 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://alexcruci.github.io/agentforge/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://alexcruci.github.io/agentforge/guides/nextjs-app-router-cursor-rules.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://alexcruci.github.io/agentforge/guides/supabase-postgres-rls-ai-coding-rules.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://alexcruci.github.io/agentforge/guides/python-fastapi-async-claude-md.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://alexcruci.github.io/agentforge/guides/stripe-webhook-idempotency-agent-rules.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://alexcruci.github.io/agentforge/guides/claude-code-skill-md-security-audit.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://alexcruci.github.io/agentforge/guides/agents-md-vs-claude-md-vs-cursor-rules.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://alexcruci.github.io/agentforge/guides/geo-seo-ai-search-optimization-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://alexcruci.github.io/agentforge/guides/b2b-cold-email-lead-enrichment-workflow.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://alexcruci.github.io/agentforge/guides/shopify-gumroad-landing-page-cro-checklist.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://alexcruci.github.io/agentforge/guides/cut-openai-anthropic-aws-cloud-bills-finops.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://alexcruci.github.io/agentforge/legal.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.4</priority>
   </url>
 </urlset>

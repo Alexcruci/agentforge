@@ -38,7 +38,8 @@ What gets installed:
 | License | MIT (Starter files) | **Commercial Individual & Team Repository License** |
 
 - **Primary Checkout (Card / Apple Pay / Google Pay):** [**Get AgentForge Pro — $29 on Polar**](https://buy.polar.sh/polar_cl_J9G4Y3s9zUFcWXm7F5FcOEH1kPdlmESWGLDEF3on0qf)
-- **Individual Modular Skills (MCP / Claude Code / Cursor):** [**Browse Individual AgentForge Skills on Agensi.io**](https://www.agensi.io/r/AGENTFORGE?to=/creators/agentforge&utm_source=github)
+- **Growth, GEO-SEO, B2B Leads, CRO & Cloud FinOps 5-Skill Bundle ($19 — Save 62%):** [**Get the Growth & FinOps Bundle on Agensi**](https://www.agensi.io/r/AGENTFORGE?to=/bundles/revenue-seo-b2b-leads-and-cloud-finops-bundle&utm_source=github)
+- **15 Individual MCP Skills (2 Free + $7.99 Launch Deals):** [**Browse All 15 Live AgentForge Skills on Agensi.io**](https://www.agensi.io/r/AGENTFORGE?to=/creators/agentforge&utm_source=github)
 - **Alternative Checkout (PayPal / Gumroad):** [**Buy AgentForge Pro on Gumroad**](https://7423742889303.gumroad.com/l/agentforge-pro)
 
 ---
@@ -53,6 +54,10 @@ Deep-dive technical references for configuring AI coding assistants on modern st
 4. [**Stripe Billing & Idempotent Webhook Guardrails for AI Agents**](https://alexcruci.github.io/agentforge/guides/stripe-webhook-idempotency-agent-rules.html)
 5. [**Automated OWASP & IDOR Pre-Ship Security Audits with `SKILL.md`**](https://alexcruci.github.io/agentforge/guides/claude-code-skill-md-security-audit.html)
 6. [**`AGENTS.md` vs `CLAUDE.md` vs `.cursor/rules` (`.mdc`): Multi-Agent Team Setup**](https://alexcruci.github.io/agentforge/guides/agents-md-vs-claude-md-vs-cursor-rules.html)
+7. [**GEO & AI Search Guide: Rank in ChatGPT, Perplexity & Google AI Overviews**](https://alexcruci.github.io/agentforge/guides/geo-seo-ai-search-optimization-guide.html)
+8. [**B2B Lead Waterfall & 65-Word Cold Email Playbook for AI Agents**](https://alexcruci.github.io/agentforge/guides/b2b-cold-email-lead-enrichment-workflow.html)
+9. [**40-Point Shopify, Gumroad & SaaS Product Page CRO Checklist**](https://alexcruci.github.io/agentforge/guides/shopify-gumroad-landing-page-cro-checklist.html)
+10. [**How to Cut OpenAI, Anthropic & AWS Cloud Bills by 60% (Prompt Caching & FinOps)**](https://alexcruci.github.io/agentforge/guides/cut-openai-anthropic-aws-cloud-bills-finops.html)
 
 ---
 
