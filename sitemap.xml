@@ -2,8 +2,33 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://alexcruci.github.io/agentforge/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://alexcruci.github.io/agentforge/tools/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://alexcruci.github.io/agentforge/tools/wcag-contrast-checker.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://alexcruci.github.io/agentforge/tools/llms-txt-generator.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://alexcruci.github.io/agentforge/tools/llm-token-counter.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://alexcruci.github.io/agentforge/llms.txt</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://alexcruci.github.io/agentforge/guides/nextjs-app-router-cursor-rules.html</loc>
@@ -58,6 +83,11 @@
   <url>
     <loc>https://alexcruci.github.io/agentforge/legal.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://alexcruci.github.io/agentforge/privacy.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.4</priority>
   </url>
 </urlset>
