@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free WCAG 2.2 Contrast Checker &amp; Tailwind CSS Fixer (EAA Ready)</title>
+  <meta name="description" content="Free online WCAG 2.2 AA & AAA color contrast checker with instant accessible hex suggestions and copy-paste Tailwind CSS & CSS fix snippets for EAA and ADA compliance." />
+  <link rel="canonical" href="https://alexcruci.github.io/agentforge/tools/wcag-contrast-checker.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "WCAG 2.2 Contrast Checker & Tailwind CSS Fixer",
+    "url": "https://alexcruci.github.io/agentforge/tools/wcag-contrast-checker.html",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b0f19; --surface:#111827; --elev:#1e293b; --border:#263248; --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --bad:#f43f5e; --cyan:#06b6d4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
+    .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+    nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+    nav a { color:var(--muted); text-decoration:none; font-size:14px; margin-left:16px; }
+    nav a:hover { color:var(--text); }
+    .brand { font-weight:800; color:var(--text); margin-left:0 !important; }
+    h1 { font-size:32px; margin-bottom:8px; }
+    .lead { color:var(--muted); margin-bottom:24px; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:20px; }
+    .inputs { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:18px; }
+    @media (max-width:600px) { .inputs { grid-template-columns:1fr; } }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600; }
+    .color-row { display:flex; gap:8px; align-items:center; }
+    input[type="color"] { width:48px; height:40px; border:1px solid var(--border); border-radius:8px; background:transparent; cursor:pointer; }
+    input[type="text"] { flex:1; height:40px; background:var(--bg); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:0 12px; font-family:ui-monospace,monospace; font-size:14px; }
+    .preview { border-radius:12px; padding:28px 24px; margin-bottom:18px; border:1px solid var(--border); }
+    .preview h2 { font-size:24px; margin-bottom:6px; }
+    .preview p { font-size:16px; }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:18px; }
+    @media (max-width:650px) { .metrics { grid-template-columns:repeat(2,1fr); } }
+    .m-card { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px; text-align:center; }
+    .m-card span { display:block; font-size:11px; color:var(--muted); margin-bottom:4px; }
+    .m-card strong { font-size:18px; }
+    .pass { color:var(--ok); }
+    .fail { color:var(--bad); }
+    pre { background:#070a12; border:1px solid var(--border); border-radius:8px; padding:12px; font-size:12.5px; overflow-x:auto; color:#67e8f9; margin-top:8px; }
+    .btn { background:var(--elev); color:var(--text); border:1px solid var(--border); border-radius:7px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer; margin-top:8px; }
+    .btn:hover { border-color:var(--cyan); }
+    .cta-banner { background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(6,182,212,.14)); border:1px solid rgba(16,185,129,.4); border-radius:14px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; background:linear-gradient(135deg,var(--ok),var(--cyan)); color:#04131a; font-weight:800; text-decoration:none; padding:10px 16px; border-radius:8px; font-size:13.5px; }
+    .faq { margin-top:28px; }
+    .faq h3 { font-size:16px; margin:14px 0 4px; }
+    .faq p { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="../" class="brand">AgentForge</a>
+      <div>
+        <a href="./">All Free Tools</a>
+        <a href="./llms-txt-generator.html">llms.txt Generator</a>
+        <a href="./llm-token-counter.html">Token Counter</a>
+      </div>
+    </nav>
+
+    <h1>WCAG 2.2 Contrast Checker &amp; Tailwind CSS Fixer</h1>
+    <p class="lead">Verify WCAG 2.2 AA/AAA and European Accessibility Act (EAA) color contrast ratios instantly and copy accessible CSS &amp; Tailwind snippets.</p>
+
+    <div class="panel">
+      <div class="inputs">
+        <div>
+          <label for="fg-hex">Text (Foreground) Color</label>
+          <div class="color-row">
+            <input type="color" id="fg-pick" value="#94a3b8" />
+            <input type="text" id="fg-hex" value="#94A3B8" />
+          </div>
+        </div>
+        <div>
+          <label for="bg-hex">Background Color</label>
+          <div class="color-row">
+            <input type="color" id="bg-pick" value="#0f172a" />
+            <input type="text" id="bg-hex" value="#0F172A" />
+          </div>
+        </div>
+      </div>
+
+      <div id="preview" class="preview">
+        <h2>Large Heading Sample (24px Bold)</h2>
+        <p>Normal body copy sample (16px regular). WCAG 2.2 AA requires at least 4.5:1 for normal text and 3.0:1 for large text.</p>
+      </div>
+
+      <div class="metrics">
+        <div class="m-card"><span>Contrast Ratio</span><strong id="ratio-val">--</strong></div>
+        <div class="m-card"><span>AA Normal (4.5:1)</span><strong id="aa-norm">--</strong></div>
+        <div class="m-card"><span>AA Large (3.0:1)</span><strong id="aa-large">--</strong></div>
+        <div class="m-card"><span>AAA Normal (7.0:1)</span><strong id="aaa-norm">--</strong></div>
+      </div>
+
+      <label>Copy-Paste Accessible Fix (CSS &amp; Tailwind)</label>
+      <pre id="fix-snippet"></pre>
+      <button id="btn-copy" class="btn" type="button">Copy Fix Snippet</button>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <strong>Audit entire live websites in 1 click with A11yFix</strong>
+        <p style="color:#94a3b8;font-size:13.5px;margin-top:4px;">Checks contrast, 24×24px WCAG 2.2 touch targets, ARIA/forms, highlights elements on-page &amp; exports white-label Client PDF Reports.</p>
+      </div>
+      <a class="cta-btn" href="https://buy.polar.sh/polar_cl_jpC8gQSYYpJW0WPNygPL9m50QFrSJzAfQXcm71KumQq" target="_blank" rel="noopener">Get A11yFix Pro ($19 one-time) →</a>
+    </div>
+
+    <section class="faq">
+      <h2>WCAG 2.2 &amp; EAA Quick Reference</h2>
+      <h3>What contrast ratio does WCAG 2.2 Level AA require?</h3>
+      <p>Normal text requires a minimum ratio of 4.5:1. Large text (at least 18pt / 24px regular, or 14pt / 18.66px bold) requires at least 3.0:1.</p>
+      <h3>Does the European Accessibility Act (EAA) require WCAG 2.2 AA?</h3>
+      <p>Yes — EN 301 549 maps EAA digital accessibility obligations for EU e-commerce, SaaS, banking, and consumer websites directly to WCAG Level AA criteria.</p>
+    </section>
+  </div>
+
+  <script>
+    const fgPick = document.getElementById("fg-pick");
+    const bgPick = document.getElementById("bg-pick");
+    const fgHex = document.getElementById("fg-hex");
+    const bgHex = document.getElementById("bg-hex");
+
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "").trim();
+      if (!/^[0-9a-f]{6}$/i.test(clean)) return null;
+      return {
+        r: parseInt(clean.slice(0, 2), 16),
+        g: parseInt(clean.slice(2, 4), 16),
+        b: parseInt(clean.slice(4, 6), 16)
+      };
+    }
+
+    function lum({ r, g, b }) {
+      const f = (c) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    }
+
+    function update() {
+      const fg = hexToRgb(fgHex.value);
+      const bg = hexToRgb(bgHex.value);
+      if (!fg || !bg) return;
+
+      const l1 = lum(fg), l2 = lum(bg);
+      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+
+      const prev = document.getElementById("preview");
+      prev.style.color = fgHex.value;
+      prev.style.backgroundColor = bgHex.value;
+
+      document.getElementById("ratio-val").textContent = `${ratio.toFixed(2)}:1`;
+      setBadge("aa-norm", ratio >= 4.5);
+      setBadge("aa-large", ratio >= 3.0);
+      setBadge("aaa-norm", ratio >= 7.0);
+
+      const recHex = l2 > 0.35 ? "#0F172A" : "#F8FAFC";
+      const recTw = l2 > 0.35 ? "text-slate-900" : "text-slate-50";
+      const snippet = ratio >= 4.5
+        ? `/* Passes WCAG 2.2 AA (${ratio.toFixed(2)}:1) */\n.element { color: ${fgHex.value.toUpperCase()}; background-color: ${bgHex.value.toUpperCase()}; }`
+        : `/* Recommended WCAG 2.2 AA Fix on ${bgHex.value.toUpperCase()} */\n.element { color: ${recHex}; }\n\n/* Tailwind CSS class */\n${recTw}`;
+      document.getElementById("fix-snippet").textContent = snippet;
+    }
+
+    function setBadge(id, ok) {
+      const el = document.getElementById(id);
+      el.textContent = ok ? "PASS" : "FAIL";
+      el.className = ok ? "pass" : "fail";
+    }
+
+    fgPick.addEventListener("input", () => { fgHex.value = fgPick.value.toUpperCase(); update(); });
+    bgPick.addEventListener("input", () => { bgHex.value = bgPick.value.toUpperCase(); update(); });
+    fgHex.addEventListener("input", () => { if (hexToRgb(fgHex.value)) { fgPick.value = fgHex.value; update(); } });
+    bgHex.addEventListener("input", () => { if (hexToRgb(bgHex.value)) { bgPick.value = bgHex.value; update(); } });
+    document.getElementById("btn-copy").addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(document.getElementById("fix-snippet").textContent);
+      e.target.textContent = "Copied!";
+      setTimeout(() => { e.target.textContent = "Copy Fix Snippet"; }, 1200);
+    });
+    update();
+  </script>
+</body>
+</html>
