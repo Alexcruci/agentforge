@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free LLM Token Counter &amp; Claude XML Prompt Formatter</title>
+  <meta name="description" content="Estimate LLM token counts for Claude, ChatGPT, and Gemini locally in your browser and wrap source documents into clean Claude XML tags in one click." />
+  <link rel="canonical" href="https://alexcruci.github.io/agentforge/tools/llm-token-counter.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LLM Token Counter & Claude XML Formatter",
+    "url": "https://alexcruci.github.io/agentforge/tools/llm-token-counter.html",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b0f19; --surface:#111827; --elev:#1e293b; --border:#263248; --text:#f8fafc; --muted:#94a3b8; --amber:#f59e0b; --orange:#f97316; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
+    .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+    nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+    nav a { color:var(--muted); text-decoration:none; font-size:14px; margin-left:16px; }
+    nav a:hover { color:var(--text); }
+    .brand { font-weight:800; color:var(--text); margin-left:0 !important; }
+    h1 { font-size:32px; margin-bottom:8px; }
+    .lead { color:var(--muted); margin-bottom:24px; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:20px; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
+    @media (max-width:640px) { .stats { grid-template-columns:repeat(2,1fr); } }
+    .stat { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px; text-align:center; }
+    .stat span { display:block; font-size:11px; color:var(--muted); }
+    .stat strong { font-size:20px; color:var(--amber); }
+    textarea { width:100%; min-height:220px; background:#070a12; border:1px solid var(--border); color:var(--text); border-radius:10px; padding:14px; font-family:ui-monospace,monospace; font-size:13px; resize:vertical; }
+    .btn-row { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+    .btn { background:var(--elev); color:var(--text); border:1px solid var(--border); border-radius:7px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .btn.primary { background:linear-gradient(135deg,var(--amber),var(--orange)); color:#180c02; border:none; }
+    .cta-banner { background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(249,115,22,.14)); border:1px solid rgba(245,158,11,.45); border-radius:14px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; background:linear-gradient(135deg,var(--amber),var(--orange)); color:#180c02; font-weight:800; text-decoration:none; padding:10px 16px; border-radius:8px; font-size:13.5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="../" class="brand">AgentForge</a>
+      <div>
+        <a href="./">All Free Tools</a>
+        <a href="./wcag-contrast-checker.html">Contrast Checker</a>
+        <a href="./llms-txt-generator.html">llms.txt Generator</a>
+      </div>
+    </nav>
+
+    <h1>Free LLM Token Counter &amp; Claude XML Formatter</h1>
+    <p class="lead">100% local in your browser. Estimate token usage for Claude, ChatGPT &amp; Gemini and package source text into structured <code>&lt;documents&gt;</code> XML.</p>
+
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><span>Est. Tokens</span><strong id="s-tokens">0</strong></div>
+        <div class="stat"><span>Words</span><strong id="s-words">0</strong></div>
+        <div class="stat"><span>Characters</span><strong id="s-chars">0</strong></div>
+        <div class="stat"><span>200K Window Used</span><strong id="s-pct">0.0%</strong></div>
+      </div>
+
+      <textarea id="input-text" placeholder="Paste your article, docs, code, or prompt context here..."></textarea>
+
+      <div class="btn-row">
+        <button id="btn-xml" class="btn primary" type="button">Copy as Claude &lt;documents&gt; XML</button>
+        <button id="btn-clean" class="btn" type="button">Strip Extra Blank Lines</button>
+        <button id="btn-clear" class="btn" type="button">Clear</button>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <strong>Clip any webpage or bundle multiple open tabs straight into Markdown/XML</strong>
+        <p style="color:#94a3b8;font-size:13.5px;margin-top:4px;">ContextClip strips ads &amp; nav clutter automatically and bundles multi-tab research into 1 clean LLM prompt.</p>
+      </div>
+      <a class="cta-btn" href="https://buy.polar.sh/polar_cl_oHWZ1C84qyFt59Q68ILxHj6ixSFO2aUwERAVF2YuSLY" target="_blank" rel="noopener">Get ContextClip Pro ($12 one-time) →</a>
+    </div>
+  </div>
+
+  <script>
+    const ta = document.getElementById("input-text");
+    function update() {
+      const text = ta.value;
+      const chars = text.length;
+      const tokens = Math.ceil(chars / 4);
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      document.getElementById("s-tokens").textContent = tokens.toLocaleString();
+      document.getElementById("s-words").textContent = words.toLocaleString();
+      document.getElementById("s-chars").textContent = chars.toLocaleString();
+      document.getElementById("s-pct").textContent = `${((tokens / 200000) * 100).toFixed(2)}%`;
+    }
+    ta.addEventListener("input", update);
+    document.getElementById("btn-xml").addEventListener("click", async (e) => {
+      const xml = `<documents>\n  <document index="1">\n    <document_content>\n${ta.value.trim()}\n    </document_content>\n  </document>\n</documents>`;
+      await navigator.clipboard.writeText(xml);
+      e.target.textContent = "Copied XML!";
+      setTimeout(() => { e.target.textContent = "Copy as Claude <documents> XML"; }, 1200);
+    });
+    document.getElementById("btn-clean").addEventListener("click", () => {
+      ta.value = ta.value.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+      update();
+    });
+    document.getElementById("btn-clear").addEventListener("click", () => { ta.value = ""; update(); });
+    update();
+  </script>
+</body>
+</html>
