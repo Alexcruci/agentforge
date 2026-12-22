@@ -1,28 +1,30 @@
 # AgentForge
 
-> Production engineering rules, modular AI agent skills, WCAG 2.2 & GEO Chrome extensions, free developer tools, and solo-operator automation handbooks.
+> Production engineering rules, 26 verified AI agent skills, browser extensions, B2B Apify Actors for Clay/n8n/Make, free developer tools, and The Solo Operator's Systems Series books.
 
-## Free Interactive Web Tools
-- [All Free Developer & Agency Tools](https://alexcruci.github.io/agentforge/tools/): 100% browser-based utilities with zero tracking.
-- [WCAG 2.2 Contrast Checker & Tailwind CSS Fixer](https://alexcruci.github.io/agentforge/tools/wcag-contrast-checker.html): Check AA/AAA contrast ratios and copy accessible CSS & Tailwind fixes.
-- [Free /llms.txt & AI Crawler robots.txt Generator](https://alexcruci.github.io/agentforge/tools/llms-txt-generator.html): Generate /llms.txt and GPTBot/ClaudeBot/PerplexityBot rules.
-- [LLM Token Counter & Claude XML Formatter](https://alexcruci.github.io/agentforge/tools/llm-token-counter.html): Estimate token usage and format source documents as Claude XML.
+## Free Interactive Web Tools (100% Local, Zero Tracking)
+- [All Free Developer & Agency Tools](https://alexcruci.github.io/agentforge/tools/)
+- [WCAG 2.2 Contrast Checker & Tailwind CSS Fixer](https://alexcruci.github.io/agentforge/tools/wcag-contrast-checker.html)
+- [Free /llms.txt & AI Crawler robots.txt Generator](https://alexcruci.github.io/agentforge/tools/llms-txt-generator.html)
+- [LLM Token Counter & Claude XML Formatter](https://alexcruci.github.io/agentforge/tools/llm-token-counter.html)
 
-## Chrome Extensions (Privacy-First, One-Time Pro)
-- [A11yFix Pro ($19 one-time)](https://buy.polar.sh/polar_cl_jpC8gQSYYpJW0WPNygPL9m50QFrSJzAfQXcm71KumQq): WCAG 2.2 AA & European Accessibility Act (EAA) auditor with live highlights, CSS/Tailwind fixes, and white-label client PDF reports.
-- [GEO Scope Pro ($19 one-time)](https://buy.polar.sh/polar_cl_U5QXvBlGG5qEaLTsymwS8vAyDTa0wW9trqNO11x4PCX): AI Search (GEO), /llms.txt, AI crawler & JSON-LD schema auditor with auto-generator and client reports.
-- [ContextClip Pro ($12 one-time)](https://buy.polar.sh/polar_cl_oHWZ1C84qyFt59Q68ILxHj6ixSFO2aUwERAVF2YuSLY): Clean webpage & multi-tab to LLM Markdown, Claude XML, Obsidian YAML & JSON bundler.
+## B2B Lead Enrichment & Audit APIs on Apify Store (Pay-Per-Event)
+- [Shopify App Detector & Store Email Scraper](https://apify.com/agent-forge/shopify-ecommerce-app-cro-auditor): Detect Klaviyo, Yotpo, Gorgias, Recharge, ad pixels & store emails ($10/1k results).
+- [Website Accessibility (WCAG/ADA) & GDPR Cookie Checker](https://apify.com/agent-forge/wcag-eaa-gdpr-lead-auditor): Bulk WCAG/EAA violations, tracking pixels without CMPs & outreach emails ($10/1k results).
+- [EU Impressum, VAT Number & Company Email Scraper](https://apify.com/agent-forge/eu-impressum-legal-contact-finder): Auto-discover European /impressum & legal pages for VAT/P.IVA, HRB/SIRET & direct emails ($10/1k results).
+- [Website Tech Stack, Booking & Contact Email Enricher](https://apify.com/agent-forge/local-biz-conversion-enricher): Chain after Google Maps Scraper to find missing booking widgets, chat, CMS & contacts ($8/1k results).
+- [llms.txt, AI Crawler (GPTBot/Claude) & Schema Checker](https://apify.com/agent-forge/geo-llms-txt-bulk-auditor): Bulk AI Search (GEO) readiness auditor ($3/1k results).
+
+## Browser Extensions (Chrome, Microsoft Edge & Firefox)
+- [GEO Scope on Microsoft Edge Store (LIVE)](https://microsoftedge.microsoft.com/addons/detail/nepbkhkddlmadhadgkogbecppbgoophj) | [GEO Scope Pro ($19 one-time)](https://buy.polar.sh/polar_cl_U5QXvBlGG5qEaLTsymwS8vAyDTa0wW9trqNO11x4PCX)
+- [ContextClip on Microsoft Edge Store (LIVE)](https://microsoftedge.microsoft.com/addons/detail/lalaadikofdmmjfdopoclejfnmgpoglk) | [ContextClip Pro ($12 one-time)](https://buy.polar.sh/polar_cl_oHWZ1C84qyFt59Q68ILxHj6ixSFO2aUwERAVF2YuSLY)
+- [A11yFix Pro ($19 one-time)](https://buy.polar.sh/polar_cl_jpC8gQSYYpJW0WPNygPL9m50QFrSJzAfQXcm71KumQq): WCAG 2.2 AA & EAA auditor with CSS/Tailwind quick-fixes and white-label client PDF reports.
 
 ## AI Coding Agent Kits & Skills
-- [AgentForge Pro Kit ($29 one-time)](https://buy.polar.sh/polar_cl_J9G4Y3s9zUFcWXm7F5FcOEH1kPdlmESWGLDEF3on0qf): Production rules, stack blueprints & 30+ prompts for Claude Code, Cursor, Codex, Windsurf, and Copilot.
-- [26 Verified AI Agent Skills on Agensi.io](https://www.agensi.io/r/AGENTFORGE?to=/creators/agentforge): Security audits, GEO/SEO engines, FinOps, Supabase RLS, Solidity auditing, and more.
-
-## Technical Guides
-- [Next.js App Router Cursor Rules](https://alexcruci.github.io/agentforge/guides/nextjs-app-router-cursor-rules.html)
-- [Supabase & Postgres RLS AI Coding Rules](https://alexcruci.github.io/agentforge/guides/supabase-postgres-rls-ai-coding-rules.html)
-- [GEO & AI Search Optimization Guide](https://alexcruci.github.io/agentforge/guides/geo-seo-ai-search-optimization-guide.html)
-- [AGENTS.md vs CLAUDE.md vs Cursor Rules](https://alexcruci.github.io/agentforge/guides/agents-md-vs-claude-md-vs-cursor-rules.html)
+- [AgentForge Pro Kit ($29 one-time)](https://buy.polar.sh/polar_cl_J9G4Y3s9zUFcWXm7F5FcOEH1kPdlmESWGLDEF3on0qf)
+- [26 Verified AI Agent Skills on Agensi.io](https://www.agensi.io/r/AGENTFORGE?to=/creators/agentforge)
 
 ## Books (Amazon KDP — The Solo Operator's Systems Series)
-- *The Solo Operator's AI Automation Handbook* (Kindle & Paperback, ISBN 9798153898735)
-- *The Solo Operator's AI Acquisition Playbook* (Kindle & Paperback, ISBN 9798153909240)
+- [Book 1: The Solo Operator's AI Automation Handbook (Kindle & Paperback)](https://www.amazon.com/dp/B0HX162B6Y)
+- [Book 2: The Solo Operator's AI Acquisition Playbook (Kindle & Paperback)](https://www.amazon.com/dp/B0HTKGJM2B)
+- Book 3: *The Solo Operator's AI Revenue & Pricing Playbook* (ISBN 9798155638186)
